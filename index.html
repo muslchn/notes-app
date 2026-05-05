@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notes App</title>
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <app-bar app-title="Notes App"></app-bar>
+    
+    <main class="container">
+        <section class="form-section">
+            <note-form></note-form>
+        </section>
+        
+        <section class="notes-section">
+            <h2>Your Notes</h2>
+            <div id="notes-list" class="notes-grid">
+                <!-- Notes will be rendered here -->
+            </div>
+        </section>
+    </main>
+
+    <script src="submission/files/notes.js"></script>
+    <script src="scripts/components/app-bar.js"></script>
+    <script src="scripts/components/note-form.js"></script>
+    <script src="scripts/components/note-item.js"></script>
+    <script src="scripts/app.js"></script>
+</body>
+</html>
