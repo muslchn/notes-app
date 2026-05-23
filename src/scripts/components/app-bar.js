@@ -21,7 +21,7 @@ class AppBar extends HTMLElement {
 
     render() {
         const title = this.getAttribute('app-title') || 'Notes App';
-        
+
         this.shadowRoot.innerHTML = `
             <style>
                 .app-bar {
@@ -48,3 +48,5 @@ class AppBar extends HTMLElement {
 }
 
 customElements.define('app-bar', AppBar);
+
+export default AppBar;

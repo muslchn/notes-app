@@ -1,39 +1,71 @@
-# Notes App 📝
+# Notes App v2 📝
 
-A modern, responsive notes application built with vanilla JavaScript and Web Components. Create, manage, and organize your notes with an intuitive and beautiful interface.
+A modern, responsive notes application built with vanilla JavaScript, Web Components, and integrated with RESTful API. Features webpack module bundling, real-time validation, and smooth animations.
 
-![Notes App Screenshot](submission/images/rating-default-5.png)
+![Notes App Screenshot](submission_v2/images/rating-default-5.png)
 
 ## ✨ Features
 
 ### Core Functionality
-- **📋 View Notes**: Browse all your notes in a beautiful card-based layout
+- **📋 View Notes**: Browse all your notes from cloud storage in a beautiful card-based layout
 - **➕ Add Notes**: Create new notes with title and content through an intuitive form
-- **📦 Archive Notes**: Archive important notes to keep them organized
+- **📦 Archive Notes**: Archive important notes to keep them organized (Optional Feature)
 - **🗑️ Delete Notes**: Remove notes you no longer need with confirmation
 - **⚡ Real-time Validation**: Get instant feedback while filling out the form
 
 ### Technical Highlights
-- **🧩 Web Components**: Built with 3 custom elements for modular, reusable UI
-- **🎨 CSS Grid Layout**: Modern, responsive grid system for note cards
+- **🌐 RESTful API Integration**: Full integration with Dicoding Notes API for persistent cloud storage
+- **🧩 Web Components**: Built with 4 custom elements for modular, reusable UI
+- **📦 Webpack Module Bundler**: Modern build system with html-webpack-plugin
+- **🔄 Fetch API**: Asynchronous data fetching with proper error handling
+- **⏳ Loading Indicators**: Visual feedback during API operations
+- **❌ Error Handling**: User-friendly error messages for network failures (Optional Feature)
+- **✨ Smooth Animations**: CSS transitions and spinner animations for better UX (Optional Feature)
+- **🎨 Prettier Code Formatter**: Consistent code style across the project (Optional Feature)
 - **📱 Fully Responsive**: Optimized for desktop, tablet, and mobile devices
 - **🎯 Custom Attributes**: Leverages Web Component attributes for dynamic rendering
-- **✨ Modern Design**: Clean UI with smooth animations and gradient colors
 
-## 🚀 Live Demo
+## 🚀 Getting Started
 
-Simply open `index.html` in your browser - no build process or server required!
+### Prerequisites
+- Node.js (v14 or higher)
+- npm (comes with Node.js)
 
-Or run a local server:
+### Installation
+
+1. **Clone or download** this repository
 ```bash
-# Using Python 3
-python3 -m http.server 3000
-
-# Using Node.js (if you have http-server installed)
-npx http-server -p 3000
+git clone <repository-url>
+cd notes-app
 ```
 
-Then visit: `http://localhost:3000`
+2. **Install dependencies**
+```bash
+npm install
+```
+
+3. **Run development server**
+```bash
+npm run start-dev
+```
+
+The app will automatically open in your browser at `http://localhost:3000`
+
+### Production Build
+
+To create a production-ready build:
+```bash
+npm run build
+```
+
+The built files will be in the `dist/` directory.
+
+### Code Formatting
+
+Format all source code using Prettier:
+```bash
+npm run format
+```
 
 ## 🛠️ Technologies Used
 
@@ -43,17 +75,13 @@ Then visit: `http://localhost:3000`
 | **CSS3** | Styling with Grid, Flexbox, Variables, and Animations |
 | **JavaScript ES6+** | Application logic and interactivity |
 | **Web Components API** | Custom Elements and Shadow DOM |
-| **Custom Events** | Component communication |
+| **Fetch API** | HTTP requests to RESTful API |
+| **Webpack 5** | Module bundler and build tool |
+| **html-webpack-plugin** | HTML template processing |
+| **Prettier** | Code formatting |
+| **Dicoding Notes API** | Backend RESTful API service |
 
-**No frameworks or libraries** - Pure vanilla JavaScript!
-
-## 📦 Installation & Setup
-
-1. **Clone or download** this repository
-2. **Open** `index.html` in a modern web browser
-3. **Start using** the app immediately!
-
-That's it! No dependencies, no build steps, no configuration needed.
+**No JavaScript frameworks** - Pure vanilla JavaScript with modern tooling!
 
 ## 💡 Usage Guide
 
@@ -61,12 +89,12 @@ That's it! No dependencies, no build steps, no configuration needed.
 1. Fill in the **Title** field (minimum 3 characters)
 2. Write your note content in the **Content** area (minimum 10 characters)
 3. Click **"Add Note"** button
-4. Your note appears instantly in the notes grid
+4. Your note is saved to the cloud and appears instantly
 
 ### Managing Notes
 - **Archive**: Click the "Archive" button on any note to move it to archived status
 - **Unarchive**: Click "Unarchive" on an archived note to restore it
-- **Delete**: Click "Delete" and confirm to permanently remove a note
+- **Delete**: Click "Delete" and confirm to permanently remove a note from the cloud
 
 ### Form Validation
 The form provides real-time validation:
@@ -74,11 +102,48 @@ The form provides real-time validation:
 - ❌ Red border + error message: Invalid input
 - 🔘 Submit button disabled until all fields are valid
 
+### Loading States
+- Spinner appears during all API operations (loading, creating, archiving, deleting)
+- Clear loading messages indicate current operation
+
+### Error Handling
+- Alert dialogs show user-friendly error messages
+- Network failures are caught and displayed appropriately
+- Console logs provide technical details for debugging
+
 ## 🏗️ Architecture
+
+### Project Structure
+
+```
+notes-app/
+├── src/                      # Source code
+│   ├── index.js             # Webpack entry point
+│   ├── scripts/             # JavaScript modules
+│   │   ├── api/             # API services
+│   │   │   └── notes-api.js # Notes API service class
+│   │   ├── components/      # Web Components
+│   │   │   ├── app-bar.js   # Header component
+│   │   │   ├── note-form.js # Form component
+│   │   │   ├── note-item.js # Note card component
+│   │   │   └── loading-indicator.js # Loading spinner component
+│   │   └── app.js           # Main application controller
+│   └── styles/              # CSS files
+│       └── main.css         # All styles and responsive design
+├── public/                   # Static assets
+│   └── index.html           # HTML template
+├── dist/                     # Production build output (generated)
+├── webpack.config.js        # Webpack configuration
+├── package.json             # Project dependencies and scripts
+├── .prettierrc              # Prettier configuration
+├── .prettierignore          # Prettier ignore rules
+├── .gitignore               # Git ignore rules
+└── README.md                # This documentation file
+```
 
 ### Web Components
 
-This application uses three custom Web Components:
+This application uses four custom Web Components:
 
 #### 1. `<app-bar>` - Application Header
 Displays the app title with a customizable attribute.
@@ -132,11 +197,39 @@ Renders individual note cards with actions.
 - `note-delete`: Fired when delete button is clicked
   - Detail: `{ id }`
 
+#### 4. `<loading-indicator>` - Loading Spinner
+Displays animated loading indicator during API operations.
+
+```html
+<loading-indicator message="Loading..."></loading-indicator>
+```
+
+**Custom Attributes:**
+- `message`: Loading message text (default: "Loading...")
+
 ### Application Flow
 
 ```
-User Input → Note Form Validation → Custom Event → App Controller → Update State → Re-render Notes
+User Input → Form Validation → Custom Event → App Controller → API Request → Update State → Re-render
 ```
+
+### API Integration
+
+The app integrates with **Dicoding Notes API** (`https://notes-api.dicoding.dev/v2`):
+
+**API Endpoints Used:**
+- `GET /notes` - Fetch all non-archived notes
+- `GET /notes/archived` - Fetch archived notes
+- `POST /notes` - Create a new note
+- `DELETE /notes/{id}` - Delete a note
+- `POST /notes/{id}/archive` - Archive a note
+- `POST /notes/{id}/unarchive` - Unarchive a note
+
+**Implementation:**
+- Uses native Fetch API for HTTP requests
+- Proper error handling with try-catch blocks
+- Loading states managed throughout async operations
+- JSON response parsing and validation
 
 ## 🎨 Design System
 
@@ -145,6 +238,7 @@ User Input → Note Form Validation → Custom Event → App Controller → Upda
 - **Secondary**: `#FF6584` (Pink accent)
 - **Success**: `#48BB78` (Green for archive)
 - **Error**: `#F56565` (Red for errors/delete)
+- **Warning**: `#ED8936` (Orange for archived state)
 - **Background**: `#F8F9FA` (Light gray)
 - **Text Primary**: `#2D3748` (Dark gray)
 - **Text Secondary**: `#718096` (Medium gray)
@@ -160,6 +254,12 @@ User Input → Note Form Validation → Custom Event → App Controller → Upda
 - **Card Padding**: 1.5rem internal spacing
 - **Section Margins**: 2-3rem vertical spacing
 - **Border Radius**: 8-16px for rounded corners
+
+### Animations
+- **Spinner**: Continuous rotation animation (0.8s linear infinite)
+- **Cards**: Hover lift effect with shadow transition
+- **Buttons**: Scale and shadow transitions on hover
+- **Form Inputs**: Border color and box-shadow transitions
 
 ### Breakpoints
 - **Desktop**: > 768px (multi-column grid)
@@ -183,47 +283,65 @@ User Input → Note Form Validation → Custom Event → App Controller → Upda
 - ✅ Focus indicators on interactive elements
 - ✅ Sufficient color contrast ratios
 - ✅ Descriptive button text
+- ✅ ARIA-friendly Web Components
 
-## 🧪 Testing
+## 🧪 Testing Scenarios
 
 Test the following scenarios:
 
-1. **Form Validation**
+1. **API Integration**
+   - Load notes from cloud storage
+   - Create new note and verify persistence
+   - Archive/unarchive notes
+   - Delete notes permanently
+   - Test with slow/poor internet connection
+
+2. **Form Validation**
    - Try submitting empty form
    - Enter title < 3 characters
    - Enter content < 10 characters
    - Fill both fields correctly
 
-2. **Note Management**
-   - Add multiple notes
-   - Archive and unarchive notes
-   - Delete notes with confirmation
-   - Verify notes persist in session
+3. **Loading States**
+   - Observe spinner during initial load
+   - Check loading message during create/archive/delete
+   - Verify spinner hides after operation
 
-3. **Responsive Design**
+4. **Error Handling**
+   - Disconnect internet and try operations
+   - Verify error messages appear
+   - Check console for error logs
+
+5. **Responsive Design**
    - Resize browser window
    - Test on different devices
    - Verify grid adapts properly
 
-4. **Browser Compatibility**
-   - Chrome/Edge (recommended)
-   - Firefox
-   - Safari
-   - Mobile browsers
+6. **Code Quality**
+   - Run `npm run format` to verify Prettier works
+   - Check all files follow consistent style
+   - Verify .prettierrc configuration
 
 ## 📊 Submission Criteria
 
 ### ✅ Mandatory Criteria (All Met)
-1. **Display Notes**: Shows all dummy data notes from `notes.js`
-2. **Add Note Form**: Complete form with title (text input) and body (textarea)
-3. **CSS Grid Layout**: Responsive grid for note cards using `grid-template-columns`
-4. **Web Components**: Three custom elements (`app-bar`, `note-form`, `note-item`)
+1. **Maintain Previous Submission Criteria**: All v1 requirements preserved
+2. **RESTful API Integration**: Full integration with Dicoding Notes API as data source
+3. **Webpack Module Bundler**: 
+   - html-webpack-plugin configured
+   - Development mode with `npm run start-dev`
+   - Production build with `npm run build`
+4. **Fetch API**: Native Fetch API used for all HTTP requests
+5. **Loading Indicators**: Animated spinner shown during all API operations
 
 ### ✅ Optional Criteria (All Met - Rating 5 ⭐⭐⭐⭐⭐)
-1. **Attractive Design**: Modern UI with gradients, animations, and consistent spacing
-2. **Real-time Validation**: Instant form validation with visual feedback
-3. **Custom Attributes**: Extensive use of observed attributes on Web Components
-4. **Responsive Design**: Mobile-first approach with breakpoints at 768px and 480px
+1. **Archive Feature**: Complete archive/unarchive functionality via API
+2. **Error Feedback**: User-friendly error messages using alert() for network failures
+3. **Smooth Animations**: CSS transitions, hover effects, and spinner animations
+4. **Prettier Code Formatter**: 
+   - Configured with .prettierrc
+   - Format script in package.json
+   - All code consistently formatted
 
 ## 🌐 Browser Support
 
@@ -239,43 +357,37 @@ Test the following scenarios:
 - Custom Elements v1
 - Shadow DOM v1
 - CSS Grid Layout
-- ES6+ JavaScript (classes, arrow functions, template literals)
+- Fetch API
+- ES6+ JavaScript (classes, arrow functions, template literals, async/await)
+- Webpack 5 compatibility
 
-## 📁 Project Structure
+## 🔧 Development
 
-```
-notes-app/
-├── index.html              # Main HTML entry point
-├── notes.js                # Dummy notes data
-├── README.md               # This documentation file
-├── .gitignore             # Git ignore rules
-├── scripts/               # JavaScript files
-│   ├── app.js             # Main application controller
-│   └── components/        # Web Components
-│       ├── app-bar.js     # Header component
-│       ├── note-form.js   # Form component
-│       └── note-item.js   # Note card component
-└── styles/                # CSS files
-    └── main.css           # All styles and responsive design
-```
+### Available Scripts
 
-## 🔧 Development Tips
+| Command | Description |
+|---------|-------------|
+| `npm run start-dev` | Start development server with hot reload |
+| `npm run build` | Create production build in dist/ folder |
+| `npm run format` | Format all source code with Prettier |
 
 ### Adding New Features
-1. Create new Web Component in `scripts/components/`
-2. Register with `customElements.define()`
-3. Import in `index.html` after other components
-4. Use in HTML markup
+1. Create new module in appropriate `src/` subdirectory
+2. Import in `src/index.js` entry point
+3. Webpack handles bundling automatically
+4. Use custom elements in HTML template
 
 ### Modifying Styles
-- Edit `styles/main.css`
+- Edit `src/styles/main.css`
 - Use CSS variables in `:root` for consistency
 - Follow mobile-first media query pattern
+- Webpack processes CSS through css-loader and style-loader
 
 ### Debugging
 - Check browser console for errors
 - Inspect Web Components in DevTools
-- Monitor custom events in Events tab
+- Monitor network requests in Network tab
+- Review webpack build output for warnings
 
 ## 📝 License
 
@@ -283,7 +395,7 @@ This project was created for educational purposes as part of the Dicoding Academ
 
 ## 👨‍💻 Author
 
-Built with ❤️ for Dicoding Academy submission
+Built with ❤️ for Dicoding Academy submission v2
 
 ---
 

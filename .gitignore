@@ -1,29 +1,39 @@
 # Dependencies
 node_modules/
 
-# IDE
+# Build output
+dist/
+build/
+
+# IDE and editor files
 .vscode/
 .idea/
 *.swp
 *.swo
 *~
 
-# OS
+# OS files
 .DS_Store
 Thumbs.db
 
 # Logs
+logs/
 *.log
 npm-debug.log*
 
-# Environment
+# Environment variables
 .env
 .env.local
+.env.*.local
 
-# Build output
-dist/
-build/
+# Testing
+coverage/
+
+# Temporary files
+*.tmp
+*.temp
 
 # Development
 submission/
+submission_v2/
 docs/

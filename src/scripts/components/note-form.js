@@ -7,7 +7,7 @@ class NoteForm extends HTMLElement {
         this.body = '';
         this.errors = {
             title: '',
-            body: ''
+            body: '',
         };
     }
 
@@ -44,7 +44,7 @@ class NoteForm extends HTMLElement {
 
     validateTitle() {
         const titleError = this.shadowRoot.querySelector('#title-error');
-        
+
         if (!this.title || this.title.trim().length === 0) {
             this.errors.title = 'Title is required';
             titleError.textContent = this.errors.title;
@@ -64,7 +64,7 @@ class NoteForm extends HTMLElement {
 
     validateBody() {
         const bodyError = this.shadowRoot.querySelector('#body-error');
-        
+
         if (!this.body || this.body.trim().length === 0) {
             this.errors.body = 'Note content is required';
             bodyError.textContent = this.errors.body;
@@ -86,7 +86,7 @@ class NoteForm extends HTMLElement {
         const submitBtn = this.shadowRoot.querySelector('#submit-btn');
         const isTitleValid = this.title && this.title.trim().length >= 3;
         const isBodyValid = this.body && this.body.trim().length >= 10;
-        
+
         submitBtn.disabled = !(isTitleValid && isBodyValid);
     }
 
@@ -101,14 +101,16 @@ class NoteForm extends HTMLElement {
             title: this.title.trim(),
             body: this.body.trim(),
             createdAt: new Date().toISOString(),
-            archived: false
+            archived: false,
         };
 
-        this.dispatchEvent(new CustomEvent('note-submit', {
-            detail: noteData,
-            bubbles: true,
-            composed: true
-        }));
+        this.dispatchEvent(
+            new CustomEvent('note-submit', {
+                detail: noteData,
+                bubbles: true,
+                composed: true,
+            })
+        );
 
         // Reset form
         this.title = '';
@@ -246,3 +248,5 @@ class NoteForm extends HTMLElement {
 }
 
 customElements.define('note-form', NoteForm);
+
+export default NoteForm;

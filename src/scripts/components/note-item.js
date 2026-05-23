@@ -26,33 +26,37 @@ class NoteItem extends HTMLElement {
 
         if (archiveBtn) {
             archiveBtn.addEventListener('click', () => {
-                this.dispatchEvent(new CustomEvent('note-archive', {
-                    detail: { id: this.getAttribute('note-id') },
-                    bubbles: true,
-                    composed: true
-                }));
+                this.dispatchEvent(
+                    new CustomEvent('note-archive', {
+                        detail: { id: this.getAttribute('note-id') },
+                        bubbles: true,
+                        composed: true,
+                    })
+                );
             });
         }
 
         if (deleteBtn) {
             deleteBtn.addEventListener('click', () => {
-                this.dispatchEvent(new CustomEvent('note-delete', {
-                    detail: { id: this.getAttribute('note-id') },
-                    bubbles: true,
-                    composed: true
-                }));
+                this.dispatchEvent(
+                    new CustomEvent('note-delete', {
+                        detail: { id: this.getAttribute('note-id') },
+                        bubbles: true,
+                        composed: true,
+                    })
+                );
             });
         }
     }
 
     formatDate(dateString) {
         const date = new Date(dateString);
-        const options = { 
-            year: 'numeric', 
-            month: 'long', 
+        const options = {
+            year: 'numeric',
+            month: 'long',
             day: 'numeric',
             hour: '2-digit',
-            minute: '2-digit'
+            minute: '2-digit',
         };
         return date.toLocaleDateString('en-US', options);
     }
@@ -173,3 +177,5 @@ class NoteItem extends HTMLElement {
 }
 
 customElements.define('note-item', NoteItem);
+
+export default NoteItem;
